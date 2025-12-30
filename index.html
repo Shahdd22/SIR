@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Invitation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Lazy+Dog&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #c0b099, #63322f);
+  font-family: 'Cairo', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+
+/* ===== Envelope ===== */
+.envelope {
+  position: relative;
+  width: 420px;
+  height: 270px;
+  perspective: 2000px;
+}
+
+/* Back */
+.envelope-back {
+  position: absolute;
+  inset: 0;
+  background: #934d4d8c;
+  border-radius: 28px;
+  z-index: 1;
+}
+
+/* Card */
+.card {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translate(-50%, 130px);
+  width: 330px;
+  height: 190px;
+  background: #d1cdc1;
+  border-radius: 24px;
+  padding: 26px;
+  text-align: center;
+  box-shadow: 0 22px 45px rgba(14, 0, 0, 0.692);
+  opacity: 0;
+  z-index: 3;
+  transition: all 1.5s cubic-bezier(.22,.61,.36,1);
+}
+
+.card h3 {
+  margin: 0;
+  font-family: 'Lazy Dog', cursive;
+  font-size: 34px;
+  color: #865249;
+}
+
+.card p {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #4d3d3d;
+}
+
+/* Front */
+.envelope-front {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 150px;
+  background: #6a2d2d93;
+  border-radius: 0 0 28px 28px;
+  z-index: 4;
+}
+
+/* Flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 185px;
+  background: #c0b099;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top center;
+  transition: transform 1.3s ease;
+  z-index: 5;
+  backface-visibility: hidden;
+}
+
+/* ===== Ribbon (زر الفتح) ===== */
+.ribbon {
+  position: absolute;
+  left: 50%;
+  top: 115px;
+  transform: translateX(-50%);
+  width: 140px;              /* أكبر شوية */
+  z-index: 6;                /* فوق الغطا */
+  cursor: pointer;
+  transition: transform .3s ease;
+}
+
+.ribbon:hover {
+  transform: translateX(-50%) scale(1.05);
+}
+
+/* Open */
+.envelope.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope.open .card {
+  transform: translate(-50%, -210px);
+  opacity: 1;
+}
+
+/* Button */
+.open-btn {
+  margin-top: 35px;
+  padding: 14px 38px;
+  background: linear-gradient(135deg, #7c1c1cb6, #c0b099);
+  color: #fff;
+  border-radius: 30px;
+  font-size: 16px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  opacity: 0;
+  pointer-events: none;
+  transition: all .6s ease;
+}
+
+.open-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(-10px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" id="envelope">
+
+  <div class="envelope-back"></div>
+
+  <div class="card">
+    <h3>You’re Invited</h3>
+    <p>“مش مجرد دعوة، دي بداية حياة جديدة لينا، وهنستناكوا تشاركونا فرحتنا في اليوم ده.”💌</p>
+  </div>
+
+  <div class="envelope-front"></div>
+  <div class="envelope-flap"></div>
+
+  <!-- الفيونكة (هي زر الفتح) -->
+  <img src="img2.jpg" class="ribbon" onclick="openInvite()">
+
+</div>
+
+<button class="open-btn" id="openBtn"
+onclick="window.open('https://shahd-nassar-site.my.canva.site/')">
+Open Invitation ✨
+</button>
+
+<script>
+let opened = false;
+
+function openInvite() {
+  if (opened) return;
+  opened = true;
+
+  document.getElementById('envelope').classList.add('open');
+
+  setTimeout(() => {
+    document.getElementById('openBtn').classList.add('show');
+  }, 1300);
+}
+</script>
+
+</body>
+</html>
